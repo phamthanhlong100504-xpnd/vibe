@@ -1,0 +1,57 @@
+```yaml
+spring:
+  application:
+    name: inventory-service
+
+  config:
+    import: "optional:file:.env[.properties]"
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://db:5432/inventory_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: HikariPool-Inventory
+      maximum-pool-size: ${DB_INVENTORY_POOL_MAX:10}
+      minimum-idle: ${DB_INVENTORY_POOL_MIN:5}
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 20000
+
+  liquibase:
+    enabled: ${LIQUIBASE_INVENTORY_ENABLED:true}
+    change-log: classpath:liquibase/master.xml
+
+  jpa:
+    hibernate:
+      ddl-auto: ${HIBERNATE_INVENTORY_DDL:none}
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: ${SHOW_INVENTORY_SQL:true}
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 20
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  sql:
+    init:
+      continue-on-error: false
+
+server:
+  port: ${SERVER_INVENTORY_PORT:8083}
+
+logging:
+  level:
+    liquibase: ${LOG_LEVEL_LIQUIBASE_INVENTORY:INFO}
+    org.liquibase: ${LOG_LEVEL_LIQUIBASE_INVENTORY:INFO}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://eureka-server:8761/eureka/}
+    instance:
+      prefer-ip-address: true
+```

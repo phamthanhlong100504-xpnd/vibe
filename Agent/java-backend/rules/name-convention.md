@@ -1,0 +1,5 @@
+- Class names must use PascalCase: UserService, OrderRepository, CreateUserDto.
+- Method names must use camelCase: getUserById(), createNewOrder(), validateEmailFormat().
+- Constant names must use UPPER_SNAKE_CASE: MAX_RETRY_ATTEMPTS, DEFAULT_PAGE_SIZE.
+- DTO class names must end with "Dto" exactly: CreateUserDto, UpdateOrderDto, UserResponseDto.
+- Boolean method names must start with "is" or "has": isActive(), hasPermission(), never getActive().

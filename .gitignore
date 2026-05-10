@@ -1,0 +1,5 @@
+# /Agent
+
+# Env files
+.env
+.env.*
